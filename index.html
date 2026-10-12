@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Six sessions on how the stress response works and what actually turns it down: the fast and slow arms and the brake, breathing as physiology, reappraising arousal, a sleep bench that runs the two-process model in your browser, recovery as part of the work, and when to get help. Not medical advice. Free, by Phoebe Fu.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Learn Stress Control with Phoebe">
+<meta property="og:description" content="How the stress response works and what turns it down, with the evidence for each tool read at source, and fourteen nights of sleep modelled in your browser.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-stress-control-with-phoebe/">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-stress-control-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Learn Stress Control with Phoebe">
+<meta name="twitter:description" content="Breathing, reappraisal, sleep and recovery, with the real evidence for each, and a sleep bench you run in the browser.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-stress-control-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Learn Stress Control with Phoebe</title>
+<link rel="stylesheet" href="assets/style.css?v=2">
+<style>
+
+  .stats-row { display: flex; gap: 2.4rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 2.1rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: .72rem; opacity: 1; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; }
+
+  .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .course-card {
+    border: 1px solid var(--hairline);
+    border-top: 4px solid var(--diff, var(--indigo));
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+    transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+    position: relative;
+  }
+  .course-card:hover { border-color: var(--indigo-soft); border-top-color: var(--diff, var(--indigo)); box-shadow: 0 8px 28px rgba(var(--shadow-rgb),.16); transform: translateY(-3px); }
+  .course-card .cicon { font-size: 1.7rem; line-height: 1; }
+  .course-card .cnum { font-size: .72rem; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: .1em; }
+  .course-card h3 { font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+  .course-card p { font-size: .85rem; color: var(--muted); flex: 1; }
+  .course-card .meta { display: flex; gap: .4rem; flex-wrap: wrap; }
+
+  .diff-legend { display: flex; gap: 1rem; margin-top: 1.6rem; font-size: .74rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+  .diff-legend i { display: inline-block; width: .85rem; height: .35rem; border-radius: 999px; margin-right: .35rem; vertical-align: middle; }
+
+  .paths { margin-top: 2.6rem; }
+  .paths h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .3rem; }
+  .paths .plede { color: var(--muted); font-size: .92rem; margin-bottom: .8rem; }
+  .path { display: flex; gap: .55rem; align-items: center; padding: .75rem 0; border-bottom: .5px solid var(--hairline); flex-wrap: wrap; }
+  .path:last-child { border-bottom: none; }
+  .path b { min-width: 15.5rem; font-size: .9rem; }
+  .path .pstep { background: var(--indigo-50); color: var(--indigo-deep); border-radius: 999px; padding: .16rem .68rem; font-weight: 700; font-size: .8rem; text-decoration: none; transition: all .12s ease; }
+  .path .pstep:hover { background: var(--indigo); color: #fff; }
+  .path .parr { color: var(--muted); font-weight: 700; }
+
+  .mm-section { margin-top: 1.6rem; }
+  .mm-section h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .2rem; }
+  .mm-section .mm-lede { color: var(--muted); font-size: .92rem; margin-bottom: .4rem; }
+  .mm-wrap { border: 1px solid var(--hairline); border-radius: var(--radius); background: linear-gradient(180deg,#fff,var(--indigo-50)); padding: .6rem; overflow-x: auto; }
+  .mm-svg { width: 100%; height: auto; display: block; max-width: 60rem; margin: 0 auto; min-width: 34rem; }
+  .mm-link { cursor: pointer; text-decoration: none; }
+  .mm-node rect { transition: opacity .15s ease, filter .15s ease; }
+  .mm-node text { pointer-events: none; }
+  .mm-link:hover .mm-node rect { filter: brightness(1.06); }
+  .mm-edge { transition: opacity .15s ease; }
+
+  .not-this { border: 1px solid var(--hairline); border-left: 4px solid var(--clay); border-radius: var(--radius); background: #fff; padding: 1.1rem 1.3rem; margin-top: 1.2rem; }
+  .not-this h3 { font-size: .95rem; font-weight: 800; margin-bottom: .5rem; }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn with Phoebe · Mind &amp; Movement</div>
+    <h1>Learn <span class="accent">Stress Control</span> with Phoebe</h1>
+    <p class="sub">How the stress response works and what actually turns it down. Six sessions on the fast and slow arms of the response and the brake behind them, breathing as a lever on the nervous system, changing what arousal means, sleep, recovery as part of the work, and a plan with a clear line for when to see someone. Every tool comes with the evidence for it, read at source, including the famous claims that did not hold up. Not medical advice.</p>
+    <div class="stats-row">
+      <div class="stat"><b data-count="6">6</b><span>sessions</span></div>
+      <div class="stat"><b data-count="14">14</b><span>nights modelled on the bench</span></div>
+      <div class="stat"><b data-count="108">108</b><span>people in the breathing trial, read in full</span></div>
+      <div class="stat"><b data-count="2">2</b><span>recovery nights after one all-nighter, modelled</span></div>
+      <div class="stat"><b data-count="45">45</b><span>min per session</span></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>The six sessions 🧭 <span style="font-size:.85rem;font-weight:600;color:var(--muted)">· from the machinery to the plan</span></h2>
+      <p class="plede">The running case is <strong>Malia, a constructed nurse-turned-operations-analyst</strong> on rotating deadlines: month-end close, a board pack every six weeks, audits with two days' notice. She is good under pressure. What she has noticed is that the pressure no longer ends when the deadline does. Every move she makes across the six sessions is one you can test on your own weeks.</p>
+    </div>
+    <div class="course-grid">
+      <a class="course-card" href="courses/01-what-stress-is-for.html" style="--diff:#34D399">
+        <span class="cicon">⚡</span>
+        <span class="cnum">Session 1 · foundations</span>
+        <h3>What the stress response is for</h3>
+        <p>The fast nerve arm, the slower hormone arm and the brake; McEwen's four shapes of a response gone wrong; why "allostatic load" has no agreed number; and what the famous belief study really found.</p>
+        <span class="meta"><span class="pill amber">▶ Start here</span></span>
+      </a>
+      <a class="course-card" href="courses/02-breathing-as-a-lever.html" style="--diff:#FBBF24">
+        <span class="cicon">🌬️</span>
+        <span class="cnum">Session 2 · core</span>
+        <h3>Breathing as a lever on the nervous system</h3>
+        <p>What slow breathing does to the heart and lungs, the 2023 cyclic sighing trial read in full, including what it did not find, where "one sigh resets stress" comes from, and a pacer for three patterns.</p>
+        <span class="meta"><span class="pill">the pacer</span></span>
+      </a>
+      <a class="course-card" href="courses/03-reappraising-arousal.html" style="--diff:#FBBF24">
+        <span class="cicon">🔄</span>
+        <span class="cnum">Session 3 · core</span>
+        <h3>Reappraisal: changing what the arousal means</h3>
+        <p>The GRE and Trier experiments where reading arousal as fuel changed hearts and scores but not felt stress, reappraisal against suppression, and two famous effects that did not replicate.</p>
+        <span class="meta"><span class="pill">arousal as fuel</span></span>
+      </a>
+      <a class="course-card" href="courses/04-the-sleep-bench.html" style="--diff:#F87171">
+        <span class="cicon">🌙</span>
+        <span class="cnum">Session 4 · bench night</span>
+        <h3>The sleep bench</h3>
+        <p>Borbely's two-process model run for fourteen nights in your browser: four schedules, a weekend lie-in the model half forgives, an all-nighter, and what the model cannot see about chronic short sleep.</p>
+        <span class="meta"><span class="pill amber">★ the bench</span></span>
+      </a>
+      <a class="course-card" href="courses/05-recovery-is-part-of-the-work.html" style="--diff:#FB923C">
+        <span class="cicon">🔋</span>
+        <span class="cnum">Session 5 · deeper</span>
+        <h3>Recovery is part of the work</h3>
+        <p>Detachment and the four recovery experiences, why heavy workload makes switching off hardest, exercise as a buffer, and what the step and sitting slogans really rest on.</p>
+        <span class="meta"><span class="pill">switching off</span></span>
+      </a>
+      <a class="course-card" href="courses/06-your-stress-plan.html" style="--diff:#FB923C">
+        <span class="cicon">🗺️</span>
+        <span class="cnum">Session 6 · deeper</span>
+        <h3>Your stress plan, and when to get help</h3>
+        <p>One page that pulls the sessions together, why burn-out is not a diagnosis, and a clear line for when to see a GP or clinician instead of trying harder.</p>
+        <span class="meta"><span class="pill amber">🔒 the plan</span></span>
+      </a>
+    </div>
+    <div class="diff-legend">
+      <span><i style="background:#34D399"></i>foundations</span>
+      <span><i style="background:#FBBF24"></i>core</span>
+      <span><i style="background:#FB923C"></i>deeper</span>
+      <span><i style="background:#F87171"></i>bench night</span>
+    </div>
+  </section>
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>Your passport 🎫</h2>
+      <p class="plede">Clear all three quiz questions in a session and it gets stamped. Six stamps means you can draw the stress response, pick a breathing pattern for a reason, reappraise arousal, read a sleep schedule through the two-process model, plan recovery, and know when to stop self-helping and see someone. Stamps live in this browser only.</p>
+    </div>
+    <div class="pp-strip"></div>
+  </section>
+  <section class="section">
+    <div class="not-this">
+      <h3>What this is not, so you land in the right place 🧭</h3>
+      <table class="clean">
+        <tr><th>If your question is</th><th>Go here instead</th></tr>
+        <tr><td>I have too much work: how do I plan, estimate and say no?</td><td><a href="https://phoebefu6.github.io/learn-time-management-with-phoebe/">Time Management ↗</a></td></tr>
+        <tr><td>I want a meditation practice, with posture, the body scan and a breath pacer for practice</td><td><a href="https://phoebefu6.github.io/learn-meditation-with-phoebe/">Meditation ↗</a></td></tr>
+        <tr><td>I want the traditional systems: Chinese medicine's view of the seasons, or tai chi as a practice</td><td><a href="https://phoebefu6.github.io/learn-tcm-with-phoebe/">TCM ↗</a> &nbsp;·&nbsp; <a href="https://phoebefu6.github.io/learn-taichi-with-phoebe/">Tai Chi ↗</a></td></tr>
+        <tr><td>I think I may have an anxiety disorder, depression, insomnia or a heart problem</td><td><strong>A GP or clinician.</strong> Sudden chest pain that does not go away: 999 in the UK, 911 in the US. Thoughts of harming yourself: a crisis line now (988 in the US)</td></tr>
+        <tr><td><strong>I want to understand my stress response and which everyday tools have real evidence behind them.</strong></td><td><strong>you are in the right place</strong></td></tr>
+      </table>
+      <p style="margin-top:.7rem;font-size:.86rem;color:var(--muted)"><strong>Not medical advice.</strong> These pages explain how the stress response works and what the research says about everyday tools. They never diagnose, dose or promise a symptom will go away. If stress is stopping you coping, or self-help is not helping, the NHS and the US National Institute of Mental Health both say talk to a professional.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="paths">
+      <h2>Choose your path 🗺️</h2>
+      <p class="plede">Three doors into the same idea: the response is useful; the trouble is a response that never switches off.</p>
+      <div class="path"><b>😮‍💨 I need something for this week</b>
+        <a class="pstep" href="courses/02-breathing-as-a-lever.html">2</a><span class="parr">→</span>
+        <a class="pstep" href="courses/03-reappraising-arousal.html">3</a><span class="parr">→</span>
+        <a class="pstep" href="courses/06-your-stress-plan.html">6</a>
+        <span style="font-size:.82rem;color:var(--muted)">a breathing pattern, a reframe, a plan with a help line</span>
+      </div>
+      <div class="path"><b>🌙 My sleep goes when work gets busy</b>
+        <a class="pstep" href="courses/04-the-sleep-bench.html">4</a><span class="parr">→</span>
+        <a class="pstep" href="courses/05-recovery-is-part-of-the-work.html">5</a><span class="parr">→</span>
+        <a class="pstep" href="courses/06-your-stress-plan.html">6</a>
+        <span style="font-size:.82rem;color:var(--muted)">run the bench, build a shutdown, know when to see a GP</span>
+      </div>
+      <div class="path"><b>🧭 The whole picture</b>
+        <a class="pstep" href="courses/01-what-stress-is-for.html">1</a><span class="parr">→</span>
+        <a class="pstep" href="courses/02-breathing-as-a-lever.html">2</a><span class="parr">→</span>
+        <a class="pstep" href="courses/03-reappraising-arousal.html">3</a><span class="parr">→</span>
+        <a class="pstep" href="courses/04-the-sleep-bench.html">4</a><span class="parr">→</span>
+        <a class="pstep" href="courses/05-recovery-is-part-of-the-work.html">5</a><span class="parr">→</span>
+        <a class="pstep" href="courses/06-your-stress-plan.html">6</a>
+        <span style="font-size:.82rem;color:var(--muted)">from the machinery to the plan</span>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>What is honest here 🧾</h2>
+      <p class="plede">Stress advice travels with famous claims, and several of the most repeated ones are overstated or untraced. Each claim on these pages carries its status.</p>
+    </div>
+    <table class="clean">
+      <tr><th>Claim</th><th>Status</th></tr>
+      <tr><td>Every sleep bench number: workday hours above the sleepiness line, bedtime pressure, social jet lag, recovery nights</td><td><strong>Modelled</strong> in your browser with Borbely's two-process model and published parameters, on Malia's constructed fortnight; an independent Python run agrees to 0.01</td></tr>
+      <tr><td>"One physiological sigh resets your stress"</td><td><strong>Untraced.</strong> The only trial tested five minutes a day for 28 days; it found more positive mood than meditation, and no difference in anxiety. Session 2 reads it in full</td></tr>
+      <tr><td>"Stress only harms you if you believe it does"</td><td><strong>Overstated.</strong> An observational hazard ratio of 1.43 that falls to a borderline 1.18 once self-rated health is included. Session 1</td></tr>
+      <tr><td>Power poses change your hormones; willpower runs out like a tank</td><td><strong>Did not replicate.</strong> A 200-person replication found no hormone effect; a 23-lab replication of ego depletion found d = 0.04. Session 3</td></tr>
+      <tr><td>Catch up on sleep at the weekend</td><td><strong>Contested.</strong> A lab trial found the metabolic cost stayed; a 13-year cohort found no mortality difference. Session 4 teaches both</td></tr>
+      <tr><td>Malia and every Malia number</td><td><strong>Constructed,</strong> for teaching</td></tr>
+    </table>
+  </section>
+  <section class="section mm-section">
+    <h2>The knowledge map 🧠</h2>
+    <p class="mm-lede">The whole path at a glance - hover a session to spotlight its concepts, click any node to jump in.</p>
+    <div class="mm-wrap"><div id="mindmap"></div></div>
+  </section>
+  <footer class="pagefoot">
+    <span>learn-stress-control-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span>Neighbours on the shelf: <a href="https://phoebefu6.github.io/learn-meditation-with-phoebe/">Meditation ↗</a> &nbsp;·&nbsp; <a href="https://phoebefu6.github.io/learn-time-management-with-phoebe/">Time Management ↗</a> &nbsp;·&nbsp; <a href="https://phoebefu6.github.io/learn-taichi-with-phoebe/">Tai Chi ↗</a></span>
+  </footer>
+</main>
+<script>
+window.MINDMAP_DATA = {
+ "title": "Stress\nControl",
+ "centerColor": "#263F6B",
+ "sessions": [
+  {
+   "label": "What the stress\nresponse is for",
+   "href": "courses/01-what-stress-is-for.html",
+   "color": "#34D399",
+   "concepts": [
+    {
+     "label": "Two speeds and a brake",
+     "href": "courses/01-what-stress-is-for.html"
+    },
+    {
+     "label": "McEwen's four shapes",
+     "href": "courses/01-what-stress-is-for.html"
+    },
+    {
+     "label": "Belief, measured",
+     "href": "courses/01-what-stress-is-for.html"
+    }
+   ]
+  },
+  {
+   "label": "Breathing as\na lever",
+   "href": "courses/02-breathing-as-a-lever.html",
+   "color": "#FBBF24",
+   "concepts": [
+    {
+     "label": "Slow-breath physiology",
+     "href": "courses/02-breathing-as-a-lever.html"
+    },
+    {
+     "label": "The sighing trial, read",
+     "href": "courses/02-breathing-as-a-lever.html"
+    },
+    {
+     "label": "One sigh: untraced",
+     "href": "courses/02-breathing-as-a-lever.html"
+    }
+   ]
+  },
+  {
+   "label": "Reappraising\narousal",
+   "href": "courses/03-reappraising-arousal.html",
+   "color": "#FBBF24",
+   "concepts": [
+    {
+     "label": "Arousal can help",
+     "href": "courses/03-reappraising-arousal.html"
+    },
+    {
+     "label": "Reappraise, not suppress",
+     "href": "courses/03-reappraising-arousal.html"
+    },
+    {
+     "label": "What did not replicate",
+     "href": "courses/03-reappraising-arousal.html"
+    }
+   ]
+  },
+  {
+   "label": "The sleep\nbench",
+   "href": "courses/04-the-sleep-bench.html",
+   "color": "#F87171",
+   "concepts": [
+    {
+     "label": "Pressure and the clock",
+     "href": "courses/04-the-sleep-bench.html"
+    },
+    {
+     "label": "Fix the wake time",
+     "href": "courses/04-the-sleep-bench.html"
+    },
+    {
+     "label": "Lie-in: the anti-lever",
+     "href": "courses/04-the-sleep-bench.html"
+    }
+   ]
+  },
+  {
+   "label": "Recovery is part\nof the work",
+   "href": "courses/05-recovery-is-part-of-the-work.html",
+   "color": "#FB923C",
+   "concepts": [
+    {
+     "label": "Detachment",
+     "href": "courses/05-recovery-is-part-of-the-work.html"
+    },
+    {
+     "label": "Four ways to recover",
+     "href": "courses/05-recovery-is-part-of-the-work.html"
+    },
+    {
+     "label": "Exercise as a buffer",
+     "href": "courses/05-recovery-is-part-of-the-work.html"
+    }
+   ]
+  },
+  {
+   "label": "Your stress plan,\nand help",
+   "href": "courses/06-your-stress-plan.html",
+   "color": "#FB923C",
+   "concepts": [
+    {
+     "label": "One-page plan",
+     "href": "courses/06-your-stress-plan.html"
+    },
+    {
+     "label": "Burn-out: not an illness",
+     "href": "courses/06-your-stress-plan.html"
+    },
+    {
+     "label": "When to see someone",
+     "href": "courses/06-your-stress-plan.html"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="assets/mindmap.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>
