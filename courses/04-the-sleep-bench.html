@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 4 of 6. Borbely's two-process model of sleep regulation, run minute by minute in your browser for fourteen nights of a constructed analyst's schedule: irregular short nights, seven-hour nights, a fixed wake time, then seven and a half hours with a wind-down. Then sleep in at the weekend, pull one all-nighter, and see what the model cannot see.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="The sleep bench - learn stress control with phoebe">
+<meta property="og:description" content="Session 4 of 6. 23.87 workday hours above the sleepiness line on irregular short nights, 0.00 on a fixed 7.5 hours. Run the model yourself, then break it.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-stress-control-with-phoebe/courses/04-the-sleep-bench.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-stress-control-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The sleep bench - learn stress control with phoebe">
+<meta name="twitter:description" content="Session 4 of 6. Four sleep schedules, a weekend lie-in and an all-nighter, in the two-process model you run in the browser.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-stress-control-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 4 · The sleep bench - learn stress control with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=2">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-stress-control-with-phoebe</a> / Session 4 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Stress Control with Phoebe · Session 4 of 6</div>
+    <h1>The sleep <span class="accent">bench</span></h1>
+    <p class="sub">Sleep is where the stress response is supposed to stand down, and it is also the first thing a deadline month takes away. Tonight you run the best-known model of sleep regulation on fourteen nights of Malia's schedule, one minute at a time, in your browser: four ways to sleep through the same fortnight, one popular fix that the model half forgives, one all-nighter, and an honest look at what a model this simple cannot see.</p>
+    <div class="chip-row">
+      <span class="chip level">🔴 Bench night</span>
+      <span class="chip audience">Anyone whose sleep moves with work</span>
+      <span class="chip audience">A browser; nothing to install</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:3">3-12 · How the model works</span>
+      <span class="a3" style="flex:6">12-38 · The bench, rung by rung</span>
+      <span class="a4" style="flex:1">38-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Nothing on this bench happened. Malia is constructed and the fortnight is a model: the same seeded schedule every time, so the only thing that changes between rungs is how she sleeps. That makes the bench good for comparing schedules and useless for diagnosing anyone. Every number carries a "modelled" tag, an independent Python run reproduces every number on this page to 0.01, and none of it is medical advice: if your sleep has been poor for months, the NHS says see a GP, and the first-line treatment for chronic insomnia is a talking therapy, not a schedule tweak (session 6).</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">modelled = printed by the model, not measured</span>
+      <span class="pill">anti-lever and break = the two red buttons</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> A working picture of sleep pressure and the body clock as two processes, the modelled cost of four schedules read as workday hours above a sleepiness line, why a fixed wake time matters as much as the hours, what a weekend lie-in does inside the model and what it does in a lab, how long the model takes to clear an all-nighter, and the one big thing the model gets wrong about chronic short sleep.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers the two-process model and its parameters</span>
+      <h2>Pressure that builds, a clock that gates it</h2>
+      <span class="tag concept">6 min live</span>
+    </div>
+    <p class="lede">Alexander Borbely's 1982 model, made precise by Daan, Beersma and Borbely in 1984, describes sleep with two processes. Process S, sleep pressure, rises while you are awake and falls while you sleep. Process C, the circadian clock, moves two thresholds up and down across the day: sleep starts when S reaches the upper one and ends when S falls to the lower one. The bench uses the numbers Skeldon, Dijk and Derks (2014) give for Daan's fit.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two days of the model on a fixed 23:00 to 06:30 schedule. Sleep pressure S, a dark blue sawtooth, falls during the shaded sleep from about 0.64 to about 0.11 and rises through the day, approaching 0.48 by 17:00. Two dashed curves, the upper sleep threshold and the lower wake threshold, rise and fall with the 24 hour clock, highest around midday and lowest around 5 a.m. A clay line at 0.50 marks the sleepiness line, the lowest point of the upper threshold. Workday hours 09:00 to 17:00 are tinted. On this schedule S stays below the line all workday.">
+        <defs>
+          <filter id="s4aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .s4aH { font: 800 12px Inter, sans-serif; fill: #1C2433; }
+          .s4aL { font: 600 12px Inter, sans-serif; fill: #1C2433; }
+          .s4aS { font: 400 11px Inter, sans-serif; fill: #535D6E; }
+          .s4aB { font: 800 11px Inter, sans-serif; fill: #843A1B; }
+          .s4aA { font: 700 11px Inter, sans-serif; fill: #263F6B; }
+          .s4aN { font: 400 12px Inter, sans-serif; fill: #535D6E; }
+        </style>
+
+        <text class="s4aH" x="30" y="26">TWO DAYS ON RUNG 4: SLEEP PRESSURE S BETWEEN TWO MOVING THRESHOLDS</text>
+
+        <rect x="226.9" y="50" width="121.6" height="200" fill="#FCF0EA"/>
+        <rect x="591.9" y="50" width="121.6" height="200" fill="#FCF0EA"/>
+        <rect x="90" y="50" width="98.9" height="200" fill="#DAE3F2"/>
+        <rect x="439.8" y="50" width="114.1" height="200" fill="#DAE3F2"/>
+        <rect x="804.8" y="50" width="15.2" height="200" fill="#DAE3F2"/>
+
+        <g filter="url(#s4aSk)" fill="none" stroke="#1C2433" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="90" y="50" width="730" height="200" rx="4" stroke="#CDD4DF" stroke-width="1.4"/>
+          <path d="M90.0 133.1 L97.6 135.7 L105.2 138.1 L112.8 140.4 L120.4 142.6 L128.0 144.5 L135.6 146.2 L143.2 147.6 L150.8 148.7 L158.4 149.4 L166.0 149.9 L173.6 150.0 L181.3 149.8 L188.9 149.2 L196.5 148.3 L204.1 147.1 L211.7 145.5 L219.3 143.8 L226.9 141.8 L234.5 139.5 L242.1 137.2 L249.7 134.7 L257.3 132.1 L264.9 129.5 L272.5 126.9 L280.1 124.3 L287.7 121.9 L295.3 119.6 L302.9 117.4 L310.5 115.5 L318.1 113.8 L325.7 112.4 L333.3 111.3 L340.9 110.6 L348.5 110.1 L356.1 110.0 L363.8 110.2 L371.4 110.8 L379.0 111.7 L386.6 112.9 L394.2 114.5 L401.8 116.2 L409.4 118.2 L417.0 120.5 L424.6 122.8 L432.2 125.3 L439.8 127.9 L447.4 130.5 L455.0 133.1 L462.6 135.7 L470.2 138.1 L477.8 140.4 L485.4 142.6 L493.0 144.5 L500.6 146.2 L508.2 147.6 L515.8 148.7 L523.4 149.4 L531.0 149.9 L538.6 150.0 L546.3 149.8 L553.9 149.2 L561.5 148.3 L569.1 147.1 L576.7 145.5 L584.3 143.8 L591.9 141.8 L599.5 139.5 L607.1 137.2 L614.7 134.7 L622.3 132.1 L629.9 129.5 L637.5 126.9 L645.1 124.3 L652.7 121.9 L660.3 119.6 L667.9 117.4 L675.5 115.5 L683.1 113.8 L690.7 112.4 L698.3 111.3 L705.9 110.6 L713.5 110.1 L721.1 110.0 L728.8 110.2 L736.4 110.8 L744.0 111.7 L751.6 112.9 L759.2 114.5 L766.8 116.2 L774.4 118.2 L782.0 120.5 L789.6 122.8 L797.2 125.3 L804.8 127.9 L812.4 130.5 L820.0 133.1" stroke="#535D6E" stroke-width="1.4" stroke-dasharray="6 5"/>
+          <path d="M90.0 219.1 L105.2 224.1 L120.4 228.6 L135.6 232.2 L150.8 234.7 L166.0 235.9 L181.3 235.8 L196.5 234.3 L211.7 231.5 L226.9 227.8 L242.1 223.2 L257.3 218.1 L272.5 212.9 L287.7 207.9 L302.9 203.4 L318.1 199.8 L333.3 197.3 L348.5 196.1 L363.8 196.2 L379.0 197.7 L394.2 200.5 L409.4 204.2 L424.6 208.8 L439.8 213.9 L455.0 219.1 L470.2 224.1 L485.4 228.6 L500.6 232.2 L515.8 234.7 L531.0 235.9 L546.3 235.8 L561.5 234.3 L576.7 231.5 L591.9 227.8 L607.1 223.2 L622.3 218.1 L637.5 212.9 L652.7 207.9 L667.9 203.4 L683.1 199.8 L698.3 197.3 L713.5 196.1 L728.8 196.2 L744.0 197.7 L759.2 200.5 L774.4 204.2 L789.6 208.8 L804.8 213.9 L820.0 219.1" stroke="#535D6E" stroke-width="1.4" stroke-dasharray="6 5"/>
+          <path d="M90 150 L820 150" stroke="#AC4F27" stroke-width="1.8"/>
+          <path d="M90.0 149.6 L97.6 160.9 L105.2 170.9 L112.8 179.8 L120.4 187.6 L128.0 194.6 L135.6 200.9 L143.2 206.4 L150.8 211.3 L158.4 215.6 L166.0 219.5 L173.6 222.9 L181.3 225.9 L188.9 228.4 L196.5 223.6 L204.1 218.9 L211.7 214.3 L219.3 209.8 L226.9 205.5 L234.5 201.3 L242.1 197.2 L249.7 193.2 L257.3 189.3 L264.9 185.5 L272.5 181.9 L280.1 178.3 L287.7 174.8 L295.3 171.4 L302.9 168.1 L310.5 164.9 L318.1 161.8 L325.7 158.8 L333.3 155.8 L340.9 153.0 L348.5 150.2 L356.1 147.5 L363.8 144.8 L371.4 142.3 L379.0 139.8 L386.6 137.3 L394.2 135.0 L401.8 132.7 L409.4 130.4 L417.0 128.2 L424.6 126.1 L432.2 124.1 L439.8 122.6 L447.4 136.9 L455.0 149.6 L462.6 160.9 L470.2 170.9 L477.8 179.8 L485.4 187.6 L493.0 194.6 L500.6 200.9 L508.2 206.4 L515.8 211.3 L523.4 215.6 L531.0 219.5 L538.6 222.9 L546.3 225.9 L553.9 228.4 L561.5 223.6 L569.1 218.9 L576.7 214.3 L584.3 209.8 L591.9 205.5 L599.5 201.3 L607.1 197.2 L614.7 193.2 L622.3 189.3 L629.9 185.5 L637.5 181.9 L645.1 178.3 L652.7 174.8 L660.3 171.4 L667.9 168.1 L675.5 164.9 L683.1 161.8 L690.7 158.8 L698.3 155.8 L705.9 153.0 L713.5 150.2 L721.1 147.5 L728.8 144.8 L736.4 142.3 L744.0 139.8 L751.6 137.3 L759.2 135.0 L766.8 132.7 L774.4 130.4 L782.0 128.2 L789.6 126.1 L797.2 124.1 L804.8 122.6 L812.4 136.9 L820.0 149.6" stroke="#263F6B" stroke-width="2.4"/>
+        </g>
+
+        <text class="s4aA" x="90" y="296">blue band: asleep, S falls (4.2 h)</text>
+        <text class="s4aL" x="330" y="296">peach band: 09:00 to 17:00</text>
+        <text class="s4aA" x="560" y="296">awake, S rises (18.2 h)</text>
+        <text class="s4aS" x="90" y="314">dashed: upper threshold (sleep starts) and lower threshold (sleep ends)</text>
+        <text class="s4aB" x="560" y="314">clay line: 0.50, the sleepiness line</text>
+
+        <text class="s4aS" x="82" y="54" text-anchor="end">1.0</text>
+        <text class="s4aS" x="82" y="154" text-anchor="end">0.5</text>
+        <text class="s4aS" x="82" y="254" text-anchor="end">0</text>
+        <text class="s4aS" x="90" y="270" text-anchor="middle">Mon 00:00</text>
+        <text class="s4aS" x="272.5" y="270" text-anchor="middle">noon</text>
+        <text class="s4aS" x="455" y="270" text-anchor="middle">Tue 00:00</text>
+        <text class="s4aS" x="637.5" y="270" text-anchor="middle">noon</text>
+        <text class="s4aS" x="820" y="270" text-anchor="middle">Wed 00:00</text>
+
+        <text class="s4aN" x="30" y="344">Modelled. Thresholds 0.60 and 0.17, moved by a 24 h sine of amplitude 0.10 (Skeldon et al. 2014, for Daan 1984).</text>
+        <text class="s4aN" x="30" y="362">Lights-out 23:00 and alarm 06:30 every night; S stays under the 0.50 line through the whole workday.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - pressure builds all day and drains all night; the clock decides when the pressure is allowed to win</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>The sleepiness line, and why 0.50<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The upper threshold is lowest at about 5 a.m., where it sits at 0.60 minus 0.10, which is 0.50. At that hour, pressure of 0.50 is enough for the model to fall asleep. During the day the clock lifts the threshold and keeps you awake even as pressure climbs past 0.50. So an hour of the workday with S above 0.50 is an hour in which only the clock's daytime push is holding sleep off. The bench counts those hours between 09:00 and 17:00, Monday to Friday: 80 workday hours in the fortnight.</p>
+        <p>The line is a choice made for this bench, derived from the model's own numbers, not a clinical measure of sleepiness. It is useful for comparing schedules with one another, which is all the bench claims.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Every rule the model follows<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>The two processes.</strong> Awake, S rises towards 1 with a time constant of 18.2 hours; asleep, it falls towards 0 with a time constant of 4.2 hours. Skeldon and colleagues note these are close to the measured human values of about 18 and 4 hours. The thresholds are 0.60 and 0.17, each moved by a sine wave of amplitude 0.10 with a 24-hour period. Skeldon shows three upper thresholds (0.35, 0.60, 0.85) as illustrations; the bench uses 0.60.</p>
+        <p><strong>The clock's phase</strong> is a calibration: it is set so that the model left entirely alone sleeps 23:00 to 07:23, 8.38 hours. A real person's clock sits earlier or later.</p>
+        <p><strong>Bed and alarm.</strong> Between lights-out and the alarm, the model falls asleep as soon as S reaches the upper threshold and wakes when S falls to the lower threshold or the alarm goes, whichever comes first. Outside that window it is awake. Seven warm-up nights at the model's own 23:00 to 07:23 come first, so every rung starts from the same rested state on the first Monday.</p>
+        <p><strong>Malia's fortnight</strong> is seeded (seed 20261012): four deadline weeknights push lights-out 30 to 90 minutes later on rungs 1 to 3, and on rungs 1 and 2 the alarm moves by half an hour and the time in bed varies. Friday and Saturday are free nights.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Why a model at all.</strong> Nobody can run Malia through four different fortnights and compare. Sleep researchers use the two-process model for exactly this kind of question: given a schedule, when will pressure be high and when will the clock fight it? Borbely and colleagues' 2016 reappraisal calls the model still "conceptually useful" while noting that the two processes interact more continuously than the simple version assumes. The bench uses the simple version and says so.</p>
+    </div>
+  </section>
+
+  <section class="section" id="bench">
+    <div class="section-kicker">
+      <span class="klabel">Build-along · the bench</span>
+      <h2>Fourteen nights of Malia, rung by rung</h2>
+      <span class="tag demo">★ 26 min · the main event</span>
+    </div>
+    <p class="lede">Start on rung 1 and read the verdict line, then the six numbers, then the fortnight chart. Move one rung at a time and say out loud which number moved and which way. Only then try the two red buttons, one at a time and then together.</p>
+
+    <div id="sleep-bench"></div>
+
+    <div class="callout tip">
+      <p><strong>Read it in this order.</strong> Workday hours above the line, then sleep per night, then social jet lag. On rung 1 the model spends 23.87 of Malia's 80 workday hours above the line, on 5.36 hours of sleep a night, with 0.70 hours of social jet lag. Keep those three numbers in your head as you climb.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers reading the ladder</span>
+      <h2>Hours matter, and so does the clock</h2>
+      <span class="tag concept">6 min live</span>
+    </div>
+    <p class="lede">Going from short, irregular nights to seven hours removes most of the cost. Fixing the wake time removes a little more and takes social jet lag to almost nothing. The last step, half an hour more and lights-out that does not slip on deadline nights, takes the workday hours above the line to zero.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four rungs as bars of workday hours above the sleepiness line out of 80. Rung 1, irregular 5.5 hour weeknights: 23.87 hours, 5.36 hours of sleep a night, social jet lag 0.70 hours. Rung 2, 7 hour weeknights: 7.42 hours, 6.89 sleep, jet lag 0.72. Rung 3, 7 hours with a fixed wake time: 5.10 hours, 6.79 sleep, jet lag minus 0.15. Rung 4, 7.5 hours with a fixed wake and wind-down, highlighted in clay: 0.00 hours, 7.50 sleep, jet lag 0.00.">
+        <defs>
+          <filter id="s4bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="29" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .s4bH { font: 800 12px Inter, sans-serif; fill: #1C2433; }
+          .s4bL { font: 600 12px Inter, sans-serif; fill: #1C2433; }
+          .s4bS { font: 400 11px Inter, sans-serif; fill: #535D6E; }
+          .s4bB { font: 800 11px Inter, sans-serif; fill: #843A1B; }
+          .s4bA { font: 700 11px Inter, sans-serif; fill: #263F6B; }
+          .s4bW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .s4bV { font: 800 12px Inter, sans-serif; fill: #263F6B; }
+          .s4bN { font: 400 12px Inter, sans-serif; fill: #535D6E; }
+        </style>
+
+        <text class="s4bH" x="30" y="26">WORKDAY HOURS ABOVE THE 0.50 LINE, OF 80, OVER FOURTEEN NIGHTS</text>
+        <text class="s4bA" x="700" y="52" text-anchor="middle">sleep a night</text>
+        <text class="s4bA" x="800" y="52" text-anchor="middle">social jet lag</text>
+
+        <g filter="url(#s4bSk)" fill="none" stroke="#1C2433" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="260" y="70" width="358" height="30" rx="5" fill="#3C66AA" stroke="#263F6B"/>
+          <rect x="260" y="122" width="111" height="30" rx="5" fill="#3C66AA" stroke="#263F6B"/>
+          <rect x="260" y="174" width="77" height="30" rx="5" fill="#3C66AA" stroke="#263F6B"/>
+          <rect x="260" y="226" width="4" height="30" rx="2" fill="#AC4F27" stroke="#843A1B"/>
+        </g>
+
+        <text class="s4bL" x="240" y="84" text-anchor="end">1 · irregular 5.5 h</text>
+        <text class="s4bS" x="240" y="100" text-anchor="end">weeknights, alarm moves</text>
+        <text class="s4bW" x="272" y="90">23.87 h</text>
+        <text class="s4bL" x="700" y="90" text-anchor="middle">5.36 h</text>
+        <text class="s4bL" x="800" y="90" text-anchor="middle">0.70 h</text>
+
+        <text class="s4bL" x="240" y="136" text-anchor="end">2 · 7 h weeknights</text>
+        <text class="s4bS" x="240" y="152" text-anchor="end">alarm still moves</text>
+        <text class="s4bW" x="272" y="142">7.42 h</text>
+        <text class="s4bL" x="700" y="142" text-anchor="middle">6.89 h</text>
+        <text class="s4bL" x="800" y="142" text-anchor="middle">0.72 h</text>
+
+        <text class="s4bL" x="240" y="188" text-anchor="end">3 · 7 h, fixed wake</text>
+        <text class="s4bS" x="240" y="204" text-anchor="end">23:30 to 06:30 daily</text>
+        <text class="s4bV" x="349" y="194">5.10 h</text>
+        <text class="s4bL" x="700" y="194" text-anchor="middle">6.79 h</text>
+        <text class="s4bL" x="800" y="194" text-anchor="middle">-0.15 h</text>
+
+        <text class="s4bL" x="240" y="240" text-anchor="end">4 · 7.5 h + wind-down</text>
+        <text class="s4bS" x="240" y="256" text-anchor="end">23:00 to 06:30 daily</text>
+        <text class="s4bB" x="276" y="246">0.00 h</text>
+        <text class="s4bL" x="700" y="246" text-anchor="middle">7.50 h</text>
+        <text class="s4bL" x="800" y="246" text-anchor="middle">0.00 h</text>
+
+        <text class="s4bN" x="30" y="292">Modelled, seed 20261012. Bars drawn to scale, 15 px per workday hour.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - most of the gain is in the hours; the fixed wake time and an on-time lights-out finish the job</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Where rung 1's hours come from<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Read the day-by-day bars on rung 1: the first Monday is clean (the model starts rested), then the hours build through week 1 and sit at 3.30, 3.27, 3.70 and 4.62 hours on Monday to Thursday of week 2, before Friday's 1.92. With lights-out drifting towards 2 a.m. and the alarm at 6 to 7, S starts each morning higher and crosses the line earlier in the day.</p>
+        <p>Rung 3 shows the opposite pattern: a fixed 23:30 to 06:30 is mostly clean, and its 5.10 hours come from the deadline nights. The Sunday night of week 1 has lights-out at 01:00, and the next Monday spends 1.60 hours above the line. Rung 4's wind-down, a fixed stop time for work and screens, keeps those nights on schedule, and its total is 0.00.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Social jet lag, and why rungs 1 and 2 match<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Social jet lag, a term from Wittmann and colleagues (2006), is the gap between sleep timed by your body and sleep timed by your obligations. The bench measures it the usual way: the middle of your sleep on free nights minus the middle of your sleep on work nights. Rungs 1 and 2 both shift sleep later on Friday and Saturday, by 0.70 and 0.72 hours. Rung 3's small negative value, -0.15 hours, comes from deadline nights pushing work-night sleep later than the weekend.</p>
+        <p>On rung 4 it is 0.00: the same lights-out and alarm seven days a week. That is the regular part of "7 or more hours per night on a regular basis", the wording of the 2015 American Academy of Sleep Medicine and Sleep Research Society consensus.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why 7.5 hours and not 8<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The consensus statement says 7 or more hours, not 8; the NHS says 7 to 9. "Everyone needs 8 hours" has no source these pages could find. The model left alone sleeps 8.38 hours, so rung 4's 7.5 is still a little short of what the model would choose, and it is enough to keep S under the line at work. Your own number may differ; the bench compares schedules, not people.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers the anti-lever, the break and the model's limits</span>
+      <h2>A lie-in, an all-nighter, and what the model misses</h2>
+      <span class="tag concept">6 min live</span>
+    </div>
+    <p class="lede">The red buttons exist so the bench can report a different, and sometimes worse, number. One of them turns out to be more interesting than a simple failure: inside the model the weekend lie-in helps Monday a little, and two experiments outside the model disagree about whether that matters.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three verdicts on catching up sleep at the weekend, side by side. The model, rung 1: Monday above the line falls from 3.30 to 2.92 hours, but social jet lag rises from 0.70 to 1.48 hours and the model wakes Malia at 09:13 and 08:55, before the 09:30 alarm. Depner and colleagues 2019, a lab experiment with 36 people: weekend catch-up added about 1.1 hours, but insulin sensitivity still fell about 9 to 27 percent when short sleep resumed, and the body clock shifted later, highlighted in clay. Akerstedt and colleagues 2019, 43,880 people over 13 years: under 65, short weekday plus long weekend sleep had mortality not different from a steady 6 to 7 hours.">
+        <defs>
+          <filter id="s4cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="47" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .s4cH { font: 800 12px Inter, sans-serif; fill: #1C2433; }
+          .s4cL { font: 600 12px Inter, sans-serif; fill: #1C2433; }
+          .s4cS { font: 400 11px Inter, sans-serif; fill: #535D6E; }
+          .s4cB { font: 800 12px Inter, sans-serif; fill: #843A1B; }
+          .s4cV { font: 800 16px Inter, sans-serif; fill: #263F6B; }
+          .s4cA { font: 700 11px Inter, sans-serif; fill: #263F6B; }
+          .s4cN { font: 400 12px Inter, sans-serif; fill: #535D6E; }
+        </style>
+
+        <text class="s4cH" x="30" y="26">SLEEP IN 3 HOURS AT THE WEEKEND: THREE VERDICTS THAT MEASURE DIFFERENT THINGS</text>
+
+        <g filter="url(#s4cSk)" fill="none" stroke="#1C2433" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="46" width="260" height="230" rx="12" transform="rotate(-0.5 160 161)" fill="#EEF3FA"/>
+          <rect x="310" y="46" width="260" height="230" rx="12" transform="rotate(0.4 440 161)" fill="#FCF0EA" stroke="#AC4F27"/>
+          <rect x="590" y="46" width="260" height="230" rx="12" transform="rotate(-0.4 720 161)" fill="#FFFFFF"/>
+        </g>
+
+        <text class="s4cA" x="48" y="72">THE MODEL, RUNG 1</text>
+        <text class="s4cL" x="48" y="96">Monday above the line</text>
+        <text class="s4cV" x="48" y="120">3.30 → 2.92 h</text>
+        <text class="s4cL" x="48" y="148">social jet lag</text>
+        <text class="s4cV" x="48" y="172">0.70 → 1.48 h</text>
+        <text class="s4cS" x="48" y="200">wakes at 09:13 and 08:55,</text>
+        <text class="s4cS" x="48" y="216">before the 09:30 alarm</text>
+        <text class="s4cS" x="48" y="248">no light, no metabolism,</text>
+        <text class="s4cS" x="48" y="264">a clock that never shifts</text>
+
+        <text class="s4cB" x="328" y="72">DEPNER ET AL. 2019, LAB</text>
+        <text class="s4cL" x="328" y="96">36 people, 5 h nights,</text>
+        <text class="s4cL" x="328" y="112">weekend catch-up allowed</text>
+        <text class="s4cS" x="328" y="140">about 1.1 h extra sleep, then</text>
+        <text class="s4cS" x="328" y="156">insulin sensitivity still fell</text>
+        <text class="s4cV" x="328" y="182">9 to 27%</text>
+        <text class="s4cS" x="328" y="208">body clock shifted later</text>
+        <text class="s4cS" x="328" y="224">after the weekend</text>
+        <text class="s4cS" x="328" y="256">2 weeks, young adults</text>
+
+        <text class="s4cA" x="608" y="72">AKERSTEDT ET AL. 2019, COHORT</text>
+        <text class="s4cL" x="608" y="96">43,880 people, 13 years</text>
+        <text class="s4cS" x="608" y="124">under 65: short weekdays</text>
+        <text class="s4cS" x="608" y="140">plus long weekends</text>
+        <text class="s4cV" x="608" y="166">not different</text>
+        <text class="s4cS" x="608" y="190">from a steady 6 to 7 h</text>
+        <text class="s4cS" x="608" y="222">observational, self-reported</text>
+        <text class="s4cS" x="608" y="238">sleep, measured once</text>
+
+        <text class="s4cN" x="30" y="304">Short-term metabolism, long-term death, and a model's sleep pressure: three outcomes, so all three can be true.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the model forgives the lie-in a little; the lab says the metabolic cost stays; the cohort sees no difference in deaths</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The anti-lever: sleep in 3 hours at the weekend<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Turn the first red button on with rung 1 selected and Saturday and Sunday alarms move from 06:30 to 09:30. The model does not sleep three extra hours: it wakes Malia at 09:13 and 08:55 because the pressure has drained to the lower threshold. Sleep rises from 5.36 to 5.80 hours a night across the fortnight, Monday of week 2 drops from 3.30 to 2.92 hours above the line, and social jet lag doubles, from 0.70 to 1.48 hours. On rung 4 the model barely sleeps in at all: it wakes at 07:30 and 07:24, and social jet lag goes from 0.00 to 0.48 hours.</p>
+        <p>So inside the model the lie-in is not a disaster; it repays a little pressure. What the model cannot represent is the rest of the body. Depner and colleagues ran the experiment in a lab: 36 young adults, five-hour nights, with or without a free weekend. Catch-up sleep added about 1.1 hours, and insulin sensitivity still fell by roughly 9 to 27 percent once short sleep resumed, while the body clock shifted later after the weekend. Their conclusion: "weekend recovery sleep is not an effective strategy". Akerstedt and colleagues followed 43,880 people for 13 years and found that, under 65, short weekday sleep plus long weekend sleep went with mortality no different from a steady six to seven hours. Different outcomes, different designs, different timescales: both can be true. What neither supports is using the weekend as the plan.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The break: one all-nighter on night 9<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The second red button removes the Wednesday night of week 2 entirely. On every rung the next day, Thursday, spends 8.00 of its 8 workday hours above the line. On rung 4 the fortnight goes from 0.00 to 8.88 hours above the line, and on rung 1 from 23.87 to 28.28. The model needs 2 recovery nights before Malia's 9 a.m. pressure is back within 0.01 of the run without the all-nighter, on every rung.</p>
+        <p>That fast recovery is the model's homeostat at work, and it is also where the model is weakest. Read the next card before you take "two nights" as the answer.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>What the model gets wrong about chronic short sleep<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Watch rung 1's 9 a.m. pressure across the fortnight: it rises in week 1 and then levels off. The simple two-process model does not keep building debt over weeks. Van Dongen and colleagues (2003) measured what happens to real people: 48 adults kept to 4, 6 or 8 hours in bed for 14 days. Six hours or less produced cognitive deficits "equivalent to up to 2 nights of total sleep deprivation", the deficits kept growing, and people's own ratings of sleepiness levelled off, so they were largely unaware of it.</p>
+        <p>So the bench's ordering of schedules is useful, and its sense of how quickly things recover is too kind. Feeling fine after a run of short nights is exactly what Van Dongen's participants reported while their performance slid.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="pacer-bench">
+    <div class="section-kicker">
+      <span class="klabel">Bench two · the breathing pacer</span>
+      <h2>Five minutes, three patterns, your own log</h2>
+      <span class="tag demo">★ 5 min · optional</span>
+    </div>
+    <p class="lede">The pacer from session 2 is here too, for a five-minute wind-down before lights-out. It paces cyclic sighing, box breathing at 4 seconds a side, or nothing at all. The before-and-after rating is yours: it stays in this browser, and the page does not interpret it. A rating you give yourself after a practice you chose has no comparison group and carries your hopes for it, so it is a diary, not evidence. Not medical advice.</p>
+
+    <div id="sc-pacer"></div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 5</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>Find your rung.</strong> Write down last week's lights-out and alarm times, night by night. Which rung is closest?</li>
+      <li><strong>Measure your social jet lag.</strong> Mid-sleep on your two free nights minus mid-sleep on work nights. Compare with rung 1's 0.70 and the lie-in's 1.48.</li>
+      <li><strong>Name your deadline nights.</strong> Mark the nights in the next fortnight most likely to push lights-out. What would a fixed stop time for work and screens look like on those nights?</li>
+      <li><strong>Pick one change only.</strong> A fixed alarm seven days a week, or thirty more minutes, or an on-time lights-out on deadline nights. Try it for two weeks.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 4 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · On rung 3 Malia keeps a fixed 23:30 to 06:30, yet the model still finds 5.10 workday hours above the line. Where do they come from?</p>
+      <button class="qopt" type="button">A · The fixed wake time itself causes sleepiness</button>
+      <button class="qopt" type="button">B · Deadline nights push lights-out later while the alarm stays put, so the next day starts with higher pressure</button>
+      <button class="qopt" type="button">C · The model adds random noise each day</button>
+      <button class="qopt" type="button">D · Weekends are longer on rung 3</button>
+      <p class="qwhy">The hours sit on the days after deadline nights, such as the Monday after a 01:00 lights-out (1.60 hours). Rung 4's fixed stop time for work and screens keeps those nights on schedule, and its total is 0.00. The schedules are seeded, not random from visit to visit.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · With the weekend lie-in on rung 1, Monday's hours above the line fall from 3.30 to 2.92. What is the honest reading?</p>
+      <button class="qopt" type="button">A · Catching up at the weekend fully repays a week of short nights</button>
+      <button class="qopt" type="button">B · The model proves lie-ins are harmful</button>
+      <button class="qopt" type="button">C · The model sleeps the full three extra hours</button>
+      <button class="qopt" type="button">D · Inside the model the lie-in repays a little pressure and doubles social jet lag; Depner's lab study found the metabolic cost remained, and a cohort found no mortality difference</button>
+      <p class="qwhy">The model wakes Malia before the alarm, so the lie-in is about 1.5 hours, not 3. It has no clock shift and no metabolism, which is what Depner measured. The two studies measure different outcomes, so they can both be right.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · The model clears an all-nighter in 2 recovery nights. Why not take that at face value?</p>
+      <button class="qopt" type="button">A · The simple model's pressure levels off rather than building debt over weeks, while Van Dongen measured deficits that kept growing as people stopped noticing them</button>
+      <button class="qopt" type="button">B · Two nights is too few for any model</button>
+      <button class="qopt" type="button">C · The Python reference disagrees with the browser</button>
+      <button class="qopt" type="button">D · The all-nighter is placed on a weekend</button>
+      <p class="qwhy">Van Dongen's 14-day study found six hours or less produced deficits equivalent to up to two nights without sleep, while subjective sleepiness plateaued. The model's fast homeostat cannot show that. The Python and browser engines agree to 0.01; the all-nighter is on a Wednesday.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Skeldon, Dijk and Derks (2014), PLoS ONE</span><span class="note">The two-process equations and the parameter set for Daan's fit (Figure 1), read in the paper</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Borbely (1982); Daan, Beersma and Borbely (1984); Borbely et al. (2016)</span><span class="note">1984 and 2016 read in the abstracts; 1982 reported through Borbely's 2022 retrospective</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Watson et al. (2015); Van Dongen et al. (2003); Depner et al. (2019); Akerstedt et al. (2019)</span><span class="note">Consensus read in full; the three studies read in their abstracts</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Wittmann et al. (2006), social jet lag</span><span class="note">Concept read in the abstract; the mid-sleep formula used by the bench is the usual one, reported</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The sleep bench and Malia's fortnight</span><span class="note">Modelled and constructed; the clock phase and the 0.50 line are choices made for the bench; Python and browser agree to 0.01</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 4 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Two processes</b><span>Pressure builds awake and drains asleep; the clock decides when it may win.</span></div>
+      <div class="cheat-item"><b>23.87 to 0.00</b><span>Workday hours above the line, irregular 5.5 hours against a fixed 7.5 with a wind-down.</span></div>
+      <div class="cheat-item"><b>Fix the wake time</b><span>Social jet lag went to zero on the rungs with the same alarm every day.</span></div>
+      <div class="cheat-item"><b>The lie-in</b><span>The model forgives a little; Depner's lab says the metabolic cost stays.</span></div>
+      <div class="cheat-item"><b>One all-nighter</b><span>A whole workday above the line; 2 recovery nights in the model.</span></div>
+      <div class="cheat-item"><b>Feeling fine is not data</b><span>Van Dongen: deficits kept growing while sleepiness ratings levelled off.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>Rung 4's wind-down was the difference between 5.10 hours and none, and it is really a question about evenings: can Malia stop thinking about work when she stops working? Session 5 looks at recovery as part of the job: detachment, the four recovery experiences, why the people who most need to switch off find it hardest, and exercise as a buffer.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 4 of 6 · learn-stress-control-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="03-reappraising-arousal.html">← Prev: Reappraisal: changing what the arousal means</a> &nbsp;·&nbsp; <a href="05-recovery-is-part-of-the-work.html">Next: Recovery is part of the work →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/sc-live.js?v=2"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
