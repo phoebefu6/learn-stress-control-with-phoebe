@@ -65,7 +65,7 @@ paragraph, or drop a component to fit.
 - Contested or missing evidence: teach the disagreement; never resolve what the literature has not.
 - Citations in the exact form of the map's appendix; anything marked reported is said "reported"
   on the page, anything untraced is said "untraced".
-- NEVER "draw" or "draws"; say the mechanism. A verbatim quoted title is the only exception.
+- Describe chance in plain words; say the mechanism. A verbatim quoted title is the only exception.
 - Default to the English word. Any non-English term that is genuinely a name carries its English in
   brackets right after it, every occurrence.
 - Titles, widget ids and class names must not collide with siblings. Banned: "A system you keep",
